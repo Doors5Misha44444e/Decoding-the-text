@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Розшифровка тексту</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Розшифровка тексту</h1>
+      <p class="subtitle">Декодер неправильно набраного тексту</p>
+    </header>
+
+    <section class="instruction-block">
+      <h2>⚠️ Важливе повідомлення</h2>
+      <p>Будь ласка, пишіть тільки англійською (латинський алфавіт), українською (кирилиця) або польською мовою. Не використовуйте інші мови чи письменності. Якщо текст містить символи інших алфавітів (наприклад: арабські, китайські, грецькі тощо), ваш ввід буде відхилено.</p>
+    </section>
+
+    <section class="example-block">
+      <h2>📖 Приклад розшифровки</h2>
+      
+      <div class="example-group">
+        <p class="example-subtitle">🇺🇦 Незрозуміла на українську:</p>
+        <div class="example-rows">
+          <div class="example-row">
+            <span class="example-label">Правильний текст:</span>
+            <span class="example-value correct">привіт</span>
+          </div>
+          <div class="example-row">
+            <span class="example-label">Незрозумілий текст:</span>
+            <span class="example-value unclear">ghbdsn</span>
+          </div>
+          <div class="example-row">
+            <span class="example-label">Результат розшифровки:</span>
+            <span class="example-value result">привіт</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-divider"></div>
+
+      <div class="example-group">
+        <p class="example-subtitle">🇵🇱 Незрозуміла польська на англійську:</p>
+        <div class="example-rows">
+          <div class="example-row">
+            <span class="example-label">Правильний текст:</span>
+            <span class="example-value correct">cześć</span>
+          </div>
+          <div class="example-row">
+            <span class="example-label">Незрозумілий текст:</span>
+            <span class="example-value unclear">czesc</span>
+          </div>
+          <div class="example-row">
+            <span class="example-label">Результат розшифровки:</span>
+            <span class="example-value result-polish">cześć</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-divider"></div>
+
+      <div class="example-group">
+        <p class="example-subtitle">🇵🇱➡🇺🇦 Незрозуміла польська на українську:</p>
+        <div class="example-rows">
+          <div class="example-row">
+            <span class="example-label">Правильний текст:</span>
+            <span class="example-value correct">добрий день</span>
+          </div>
+          <div class="example-row">
+            <span class="example-label">Незрозумілий текст:</span>
+            <span class="example-value unclear">lj,hbq ltym</span>
+          </div>
+          <div class="example-row">
+            <span class="example-label">Результат розшифровки:</span>
+            <span class="example-value result">добрий день</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-divider"></div>
+
+      <div class="example-group">
+        <p class="example-subtitle">🇵🇱➡🇬🇧 Незрозуміла польська на англійську:</p>
+        <div class="example-rows">
+          <div class="example-row">
+            <span class="example-label">Правильний текст:</span>
+            <span class="example-value correct">hello world</span>
+          </div>
+          <div class="example-row">
+            <span class="example-label">Незрозумілий текст:</span>
+            <span class="example-value unclear">руддщ цщкдв</span>
+          </div>
+          <div class="example-row">
+            <span class="example-label">Результат розшифровки:</span>
+            <span class="example-value result-english">hello world</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="decoder-section">
+      <div class="input-group">
+        <label for="inputText">Введіть текст</label>
+        <textarea id="inputText" placeholder="Незрозумілий текст" rows="5"></textarea>
+      </div>
+
+      <div id="errorMessage" class="error-message hidden"></div>
+
+      <div class="button-group">
+        <button id="decodeBtn" type="button">Розшифрувати</button>
+        <button id="clearBtn" type="button">Очистити</button>
+      </div>
+
+      <div class="direction-toggle">
+        <span class="direction-label">Напрямок розшифровки:</span>
+        <div class="toggle-buttons">
+          <button id="dirLatToUkr" type="button" class="toggle-btn toggle-ukr active">Латиниця → Українська</button>
+          <button id="dirUkrToLat" type="button" class="toggle-btn toggle-ukr">Українська → Латиниця</button>
+          <button id="dirLatToPol" type="button" class="toggle-btn toggle-polish">Латиниця → Польська</button>
+          <button id="dirPolToLat" type="button" class="toggle-btn toggle-polish">Польська → Латиниця</button>
+          <button id="dirPolToUkr" type="button" class="toggle-btn toggle-mixed">Польська → Українська</button>
+          <button id="dirUkrToPol" type="button" class="toggle-btn toggle-mixed">Українська → Польська</button>
+        </div>
+      </div>
+
+      <div class="output-group">
+        <label>Результат</label>
+        <div id="outputText" class="output-box">
+          <span class="placeholder-text">Тут з'явиться розшифрований текст...</span>
+        </div>
+        <button id="copyBtn" type="button" class="copy-btn hidden">📋 Копіювати</button>
+      </div>
+    </section>
+
+    <section class="legend-block">
+      <h2>🔤 Підтримувані розкладки</h2>
+      <div class="legend-grid">
+        <div class="legend-item">
+          <span class="legend-flag">🇺🇦</span>
+          <span class="legend-text">Українська (ЙЦУКЕН)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-flag">🇬🇧</span>
+          <span class="legend-text">Англійська (QWERTY)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-flag">🇵🇱</span>
+          <span class="legend-text">Польська (програмістська)</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
